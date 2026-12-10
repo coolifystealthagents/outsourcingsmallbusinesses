@@ -5,8 +5,8 @@ import { CTA, Footer, Header, JsonLd } from '../../components';
 import { site } from '../../data';
 import { fleetServices } from '../../service-data';
 
-export function generateStaticParams() { return fleetServices.map((service) => ({ slug: service.slug })); }
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+function originalParams() { return fleetServices.map((service) => ({ slug: service.slug })); }
+async function originalMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const service = fleetServices.find((item) => item.slug === slug);
   if (!service) return {};
@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
-export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
+async function OriginalService({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const service = fleetServices.find((item) => item.slug === slug);
   if (!service) notFound();
@@ -34,3 +34,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
     <CTA />
   </main><Footer /></>;
 }
+import {serviceRecords,serviceMeta,ServiceGuide} from "../_guide/Guide";
+type ServiceProps=Parameters<typeof OriginalService>[0];
+export async function generateStaticParams(){const previous=await originalParams();return [...new Set([...previous.map(item=>item.slug),...Object.keys(serviceRecords)])].map(slug=>({slug}));}
+export async function generateMetadata(props:ServiceProps){const {slug}=await props.params;return Object.prototype.hasOwnProperty.call(serviceRecords,slug)?serviceMeta(serviceRecords[slug]):originalMetadata(props);}
+export default async function PublishedService(props:ServiceProps){const {slug}=await props.params;return Object.prototype.hasOwnProperty.call(serviceRecords,slug)?<ServiceGuide page={serviceRecords[slug]}/>:OriginalService(props);}
