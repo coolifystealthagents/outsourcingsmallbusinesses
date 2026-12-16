@@ -5,7 +5,7 @@ import { blogPosts, site } from '../../data';
 import { dailyBlogBatch, dailyBlogPublicationDate } from '../../daily-blog-batch';
 import { loadOwnerArticle, OwnerArticleView } from './owner-article';
 
-const ownerArticleSlug = 'services-of-a-virtual-assistant';
+const ownerArticleSlugs = new Set(['services-of-a-virtual-assistant', 'outsourced-bookkeeping-service']);
 
 const baseUrl = 'https://outsourcingsmallbusinesses.com';
 export function generateStaticParams() {
@@ -51,46 +51,47 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
   const { slug } = await params;
   const post = blogPosts.find((item) => item.slug === slug);
   if (!post) notFound();
-  if (slug === ownerArticleSlug) {
-    const article = loadOwnerArticle();
+  if (ownerArticleSlugs.has(slug)) {
+    const article = loadOwnerArticle(slug);
     const url = `${baseUrl}/blog/${post.slug}`;
-    const schema = {
-      '@context': 'https://schema.org',
-      '@graph': [
-        {
-          '@type': 'BlogPosting',
-          headline: post.title,
-          description: post.excerpt,
-          url,
-          datePublished: '2026-12-15',
-          dateModified: '2026-12-15',
-          author: { '@type': 'Organization', name: site.brand },
-          publisher: { '@type': 'Organization', name: site.brand },
-          image: `${baseUrl}${'imagePath' in post && post.imagePath ? post.imagePath : '/thumbnails/services-of-a-virtual-assistant.png'}`
-        },
-        {
-          '@type': 'FAQPage',
-          mainEntity: [
-            {
-              '@type': 'Question',
-              name: 'What tasks can a virtual assistant handle effectively?',
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: 'A VA does best with tasks that have clear steps and a clear end. Good picks include email sorting, booking rooms, data entry, client follow-up from set scripts, and simple web checks. Work that needs a license or a final money call should stay with you.'
-              }
-            },
-            {
-              '@type': 'Question',
-              name: 'How much does a virtual assistant cost?',
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: 'Costs vary by task, skill, hours, and team. Ask each team for a written quote. Compare what is in the quote, not just the price.'
-              }
+    const datePublished = ('publicationDate' in post && post.publicationDate) || article.meta.date || '2026-12-15';
+    const graph: Record<string, unknown>[] = [
+      {
+        '@type': 'BlogPosting',
+        headline: post.title,
+        description: post.excerpt,
+        url,
+        datePublished,
+        dateModified: datePublished,
+        author: { '@type': 'Organization', name: site.brand },
+        publisher: { '@type': 'Organization', name: site.brand },
+        image: `${baseUrl}${'imagePath' in post && post.imagePath ? post.imagePath : '/thumbnails/services-of-a-virtual-assistant.png'}`
+      }
+    ];
+    if (slug === 'services-of-a-virtual-assistant') {
+      graph.push({
+        '@type': 'FAQPage',
+        mainEntity: [
+          {
+            '@type': 'Question',
+            name: 'What tasks can a virtual assistant handle effectively?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'A VA does best with tasks that have clear steps and a clear end. Good picks include email sorting, booking rooms, data entry, client follow-up from set scripts, and simple web checks. Work that needs a license or a final money call should stay with you.'
             }
-          ]
-        }
-      ]
-    };
+          },
+          {
+            '@type': 'Question',
+            name: 'How much does a virtual assistant cost?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Costs vary by task, skill, hours, and team. Ask each team for a written quote. Compare what is in the quote, not just the price.'
+            }
+          }
+        ]
+      });
+    }
+    const schema = { '@context': 'https://schema.org', '@graph': graph };
     return <><JsonLd data={schema} /><Header articleMode /><OwnerArticleView article={article} /><Footer articleMode /></>;
   }
   const index = dailyBlogBatch.findIndex(([entry]) => entry === slug);

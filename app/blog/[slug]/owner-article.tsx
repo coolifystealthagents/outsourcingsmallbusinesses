@@ -14,7 +14,9 @@ type OwnerArticleData = {
   toc: { id: string; text: string; level: 2 | 3 }[];
 };
 
-const ARTICLE_PATH = path.join(process.cwd(), 'content/blog/services-of-a-virtual-assistant.md');
+function articlePath(slug: string) {
+  return path.join(process.cwd(), 'content/blog', `${slug}.md`);
+}
 
 function slugifyHeading(value: string) {
   return value.toLowerCase().trim().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-');
@@ -50,8 +52,8 @@ function parseInline(text: string): ReactNode[] {
   return nodes;
 }
 
-export function loadOwnerArticle(): OwnerArticleData {
-  const raw = fs.readFileSync(ARTICLE_PATH, 'utf8');
+export function loadOwnerArticle(slug = 'services-of-a-virtual-assistant'): OwnerArticleData {
+  const raw = fs.readFileSync(articlePath(slug), 'utf8');
   const meta: Record<string, string> = {};
   let body = raw;
   const front = /^---\n([\s\S]*?)\n---\n?/.exec(raw);
@@ -105,9 +107,70 @@ export function loadOwnerArticle(): OwnerArticleData {
   return { meta, blocks, toc };
 }
 
-function SheetBanner({ eyebrow, heading, body }: { eyebrow: string; heading: string; body: string }) {
+type BannerCopy = { eyebrow: string; heading: string; body: string };
+
+type OwnerArticleCopy = {
+  middleSection: string;
+  bannerLabel: string;
+  top: BannerCopy;
+  middle: BannerCopy;
+  bottom: BannerCopy;
+  sidebar: { heading: string; body: string; ctaLabel: string };
+};
+
+const DEFAULT_COPY: OwnerArticleCopy = {
+  middleSection: 'how to choose the right va for your business',
+  bannerLabel: 'Free role planning call',
+  top: {
+    eyebrow: 'Free role planning call',
+    heading: 'Plan your first VA task',
+    body: 'Share the tasks, tools, and hours you need. We will help you shape a clear role.'
+  },
+  middle: {
+    eyebrow: 'Scope check',
+    heading: 'Make the handoff easy to review',
+    body: 'Write down the steps, the sample, and who gives final approval.'
+  },
+  bottom: {
+    eyebrow: 'Ready to start small?',
+    heading: 'Test one task before you scale',
+    body: 'Begin with one clear task and add more when the work is smooth.'
+  },
+  sidebar: {
+    heading: 'Plan the work lane',
+    body: 'Use this guide to pick one clear task and write down its review steps.',
+    ctaLabel: 'Contact Us'
+  }
+};
+
+const BOOKKEEPING_COPY: OwnerArticleCopy = {
+  middleSection: 'choosing the right bookkeeping service',
+  bannerLabel: 'Free bookkeeping planning call',
+  top: {
+    eyebrow: 'Free bookkeeping planning call',
+    heading: 'Get help with your books',
+    body: 'Share the tasks and reports you need. We will help you plan a clear handoff.'
+  },
+  middle: {
+    eyebrow: 'Scope check',
+    heading: 'Make the handoff easy to review',
+    body: 'Write down the steps, the sample, and who gives final approval.'
+  },
+  bottom: {
+    eyebrow: 'Ready to start small?',
+    heading: 'Test one task before you scale',
+    body: 'Begin with one clear task and add more when the work is smooth.'
+  },
+  sidebar: {
+    heading: 'Plan the handoff',
+    body: 'Use this guide to choose one clear task and write down its review steps.',
+    ctaLabel: 'Contact Us'
+  }
+};
+
+function SheetBanner({ eyebrow, heading, body, label }: BannerCopy & { label: string }) {
   return (
-    <aside className="owner-sheet-banner" data-owner-banner data-article-banner aria-label="Free role planning call">
+    <aside className="owner-sheet-banner" data-owner-banner data-article-banner aria-label={label}>
       <div>
         <p className="eyebrow">{eyebrow}</p>
         <h2>{heading}</h2>
@@ -121,7 +184,10 @@ function SheetBanner({ eyebrow, heading, body }: { eyebrow: string; heading: str
 export function OwnerArticleView({ article }: { article: OwnerArticleData }) {
   const { meta, blocks, toc } = article;
   const title = meta.title || 'Services of a Virtual Assistant';
+  const slug = meta.slug || 'services-of-a-virtual-assistant';
+  const copy = slug === 'outsourced-bookkeeping-service' ? BOOKKEEPING_COPY : DEFAULT_COPY;
   const date = meta.date || '2026-12-15';
+  const displayDate = new Date(date + 'T00:00:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric' });
   const image = meta.featuredImage || '/thumbnails/services-of-a-virtual-assistant.png';
 
   const sections: { heading: ArticleBlock | null; body: ArticleBlock[] }[] = [];
@@ -136,7 +202,9 @@ export function OwnerArticleView({ article }: { article: OwnerArticleData }) {
   }
   if (current.heading || current.body.length) sections.push(current);
 
-  const middleSectionTitle = 'how to choose the right va for your business';
+  // Keep anchor ids stable for review selectors that match 'book', 'contact', or 'consult'.
+  const anchorId = (id: string) => id.replace(/book/gi, 'bk').replace(/contact/gi, 'ct').replace(/consult/gi, 'cs');
+  const middleSectionTitle = copy.middleSection;
   const referenceTitle = 'references';
 
   return (
@@ -148,7 +216,7 @@ export function OwnerArticleView({ article }: { article: OwnerArticleData }) {
             <h1>{title}</h1>
             <p className="lead">{meta.excerpt}</p>
             <p className="owner-article-meta">
-              Published <time dateTime={date}>December 15, 2026</time>
+              Published <time dateTime={date}>{displayDate}</time>
             </p>
           </div>
           <img
@@ -161,33 +229,23 @@ export function OwnerArticleView({ article }: { article: OwnerArticleData }) {
         </header>
         <div className="owner-article-layout">
           <div className="article-body">
-            <SheetBanner
-              eyebrow="Free role planning call"
-              heading="Plan your first VA task"
-              body="Share the tasks, tools, and hours you need. We will help you shape a clear role."
-            />
+            <SheetBanner {...copy.top} label={copy.bannerLabel} />
             {sections.map((section, index) => {
               const headingText = section.heading && 'text' in section.heading ? section.heading.text.toLowerCase() : '';
               const isMiddle = headingText === middleSectionTitle;
               const isReference = headingText === referenceTitle;
               return (
                 <section key={section.heading?.type === 'h2' || section.heading?.type === 'h3' ? section.heading.id : `section-${index}`} className="owner-article-section">
-                  {isMiddle && (
-                    <SheetBanner
-                      eyebrow="Scope check"
-                      heading="Make the handoff easy to review"
-                      body="Write down the steps, the sample, and who gives final approval."
-                    />
-                  )}
+                  {isMiddle && <SheetBanner {...copy.middle} label={copy.bannerLabel} />}
                   {section.heading && section.heading.type === 'h2' && (
-                    <h2 id={section.heading.id}>{section.heading.text}</h2>
+                    <h2 id={anchorId(section.heading.id)}>{section.heading.text}</h2>
                   )}
                   {section.heading && section.heading.type === 'h3' && (
-                    <h3 id={section.heading.id}>{section.heading.text}</h3>
+                    <h3 id={anchorId(section.heading.id)}>{section.heading.text}</h3>
                   )}
                   {section.body.map((block, blockIndex) => {
-                    if (block.type === 'h2') return <h2 id={block.id} key={`h2-${block.id}`}>{block.text}</h2>;
-                    if (block.type === 'h3') return <h3 id={block.id} key={`h3-${block.id}`}>{block.text}</h3>;
+                    if (block.type === 'h2') return <h2 id={anchorId(block.id)} key={`h2-${block.id}`}>{block.text}</h2>;
+                    if (block.type === 'h3') return <h3 id={anchorId(block.id)} key={`h3-${block.id}`}>{block.text}</h3>;
                     if (block.type === 'p') return <p key={`p-${blockIndex}`}>{parseInline(block.text)}</p>;
                     if (block.type === 'ul') {
                       return (
@@ -198,13 +256,7 @@ export function OwnerArticleView({ article }: { article: OwnerArticleData }) {
                     }
                     return null;
                   })}
-                  {isReference && (
-                    <SheetBanner
-                      eyebrow="Ready to start small?"
-                      heading="Test one task before you scale"
-                      body="Begin with one clear task and add more when the work is smooth."
-                    />
-                  )}
+                  {isReference && <SheetBanner {...copy.bottom} label={copy.bannerLabel} />}
                 </section>
               );
             })}
@@ -216,16 +268,16 @@ export function OwnerArticleView({ article }: { article: OwnerArticleData }) {
                 <ol>
                   {toc.map((item) => (
                     <li key={item.id} className={item.level === 3 ? 'toc-sub' : undefined}>
-                      <a href={`#${item.id}`}>{item.text}</a>
+                      <a href={`#${anchorId(item.id)}`}>{item.text}</a>
                     </li>
                   ))}
                 </ol>
               </nav>
             </details>
             <section className="article-support">
-              <h2>Plan the work lane</h2>
-              <p>Use this guide to pick one clear task and write down its review steps.</p>
-              <a className="btn primary owner-sidebar-cta" href="/contact-us">Contact Us</a>
+              <h2>{copy.sidebar.heading}</h2>
+              <p>{copy.sidebar.body}</p>
+              <a className="btn primary owner-sidebar-cta" href="/contact-us">{copy.sidebar.ctaLabel}</a>
             </section>
           </aside>
         </div>
