@@ -449,3 +449,6 @@ main[id],section[id],article[id],h1[id],h2[id],h3[id]{scroll-margin-top:104px}
   .owner-sheet-banner-button { justify-self: start; }
 }
 .fleet-card-thumb { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; object-fit: cover; border-radius: 12px; margin-bottom: 12px; }
+
+/* Leave the description available to screen readers. */
+html:root body main figure.field-frame > figcaption:not(:has(a,button,input,h1,h2,h3,blockquote)){position:absolute!important;inset:auto!important;width:1px!important;height:1px!important;min-height:0!important;min-width:0!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;margin:-1px!important;padding:0!important;border:0!important;box-shadow:none!important;pointer-events:none!important}
