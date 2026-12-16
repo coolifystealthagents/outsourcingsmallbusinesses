@@ -210,16 +210,18 @@ export function OwnerArticleView({ article }: { article: OwnerArticleData }) {
             })}
           </div>
           <aside className="article-sidebar" aria-label="Article navigation and consultation">
-            <nav className="article-toc" aria-label="Table of contents">
-              <h2>In this article</h2>
-              <ol>
-                {toc.map((item) => (
-                  <li key={item.id} className={item.level === 3 ? 'toc-sub' : undefined}>
-                    <a href={`#${item.id}`}>{item.text}</a>
-                  </li>
-                ))}
-              </ol>
-            </nav>
+            <details className="article-toc" open>
+              <summary>In this article</summary>
+              <nav aria-label="Table of contents">
+                <ol>
+                  {toc.map((item) => (
+                    <li key={item.id} className={item.level === 3 ? 'toc-sub' : undefined}>
+                      <a href={`#${item.id}`}>{item.text}</a>
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+            </details>
             <section className="article-support">
               <h2>Plan the work lane</h2>
               <p>Use this guide to pick one clear task and write down its review steps.</p>

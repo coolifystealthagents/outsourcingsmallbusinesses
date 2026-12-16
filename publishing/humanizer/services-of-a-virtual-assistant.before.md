@@ -34,19 +34,23 @@ The role is broad, so the fit matters. A helper who is great at scheduling may n
 
 VA roles differ from one shop to the next. Most fall into a few clear groups. Pick one group or mix a few tasks.
 
-- **Office help.** A VA can sort email, book rooms, set reminders, and keep shared files neat. They can also update simple sheets.
-- **Client support.** A VA can answer common questions and track open tickets. They send order updates with your OK'd replies. When a task moves to a VA, write down the steps and the end goal. Our guide to [client support services](https://outsourcingsmallbusinesses.com/services/customer-support) shows how to hand off that work.
-- **Marketing help.** A VA can clean a contact list and post on social media. They can draft short notes for your OK.
-- **Data and books.** A VA can enter receipts and update records. Money calls should stay with you or your tax pro.
-- **Research help.** A VA can compare prices and gather facts. They put the notes in one place. You still make the final call.
+- A VA can sort email, book rooms, set reminders, and keep shared files neat. They can also update simple sheets.
+- A VA can answer common questions and track open tickets. They send order updates with your OK'd replies.
+- A VA can clean a contact list and post on social media. They can draft short notes for your OK.
+- A VA can enter receipts and update records. Money calls should stay with you or your tax pro.
+- A VA can compare prices and gather facts. They put the notes in one place. You still make the final call.
+
+When a task moves to a VA, write down the steps and the end goal. Our guide to [client support services](https://outsourcingsmallbusinesses.com/services/customer-support) shows how to hand off that work.
 
 ## Benefits of Hiring a Virtual Assistant
 
-A VA can give you more time for sales and big calls. You pay for the help you need. Some VAs work a few hours a week. Others work full time.
+A VA can give you more time for sales and big calls. You pay for the help you need.
 
-A VA also adds a pair of hands for busy weeks. You can start small and add tasks when the work goes well. That keeps costs easy to see.
+Some VAs work a few hours a week. Others work full time. That choice is up to you.
 
-A VA is a worker, not a robot. Clear rules and good examples help them do the job well. Check local rules for contract workers before you hire. The IRS tells how it [defines a contract worker](https://www.irs.gov/businesses/small-businesses-self-employed/independent-contractor-defined).
+A VA is a person doing a job. Clear rules and good examples help them do the work well.
+
+Check local rules for contract workers before you hire. The IRS explains how it [defines a contract worker](https://www.irs.gov/businesses/small-businesses-self-employed/independent-contractor-defined).
 
 ## How to Choose the Right VA for Your Business
 

@@ -2,9 +2,9 @@
   "policy": "plain-language-humanizer-2026-12-08",
   "skill_commit": "a32f24407364c74c812b43c15926d638bee1e072",
   "before_path": "publishing/humanizer/services-of-a-virtual-assistant.before.md",
-  "before_sha256": "f3e7e7145496ab1b56283e6fa223026dfca1be324466835d8dff9b10d235b562",
+  "before_sha256": "45e7a65185352e91983361b6025ce59ad9fa309c3d70bd1186909a74bc4aab8f",
   "audit_path": "publishing/humanizer/services-of-a-virtual-assistant.audit.md",
-  "final_sha256": "45e7a65185352e91983361b6025ce59ad9fa309c3d70bd1186909a74bc4aab8f",
+  "final_sha256": "2a43f403d2934625666e3b368bbc1290aeafd6826ca5f8daf3281bbce7ab1656",
   "passes": [
     "humanize",
     "audit",

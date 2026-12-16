@@ -18,25 +18,25 @@ header_image: "/thumbnails/services-of-a-virtual-assistant.png"
 header_image_alt: "Small business owner working with a remote virtual assistant"
 ---
 
-A virtual assistant is a remote worker who helps a business with daily tasks. They work from another place, often from home. They use email, chat, and shared files to stay in touch.
+A virtual assistant is a remote worker who helps a business with daily tasks. They work away from the office, often from home. They use email, chat, and shared files to stay in touch.
 
 Small business owners hire virtual assistants when they have too much on their plate. A virtual assistant can answer routine emails, book meetings, or keep files tidy. That frees the owner to focus on sales and big decisions.
 
 ## What is a Virtual Assistant?
 
-A virtual assistant is someone who gives business support from a distance. They are not in the office, but they still do real work. They can handle one task or a whole set of tasks.
+A virtual assistant gives business support from a distance. They stay off site and still do real tasks. Some handle one task, and others handle a whole set.
 
 Virtual assistants can work full time or part time. Some work as one person, and some work through a team. You pay for the help you need.
 
-The role is broad, so the fit matters. A helper who is great at scheduling may not be the best pick for bookkeeping. Clear task lists and simple rules keep the work smooth.
+One VA may be great at scheduling and still be a poor fit for bookkeeping. Clear task lists and simple rules help any VA stay on track.
 
 ## Common Services Offered by Virtual Assistants
 
 VA roles differ from one shop to the next. Most fall into a few clear groups. Pick one group or mix a few tasks.
 
 - A VA can sort email, book rooms, set reminders, and keep shared files neat. They can also update simple sheets.
-- A VA can answer common questions and track open tickets. They send order updates with your OK'd replies.
-- A VA can clean a contact list and post on social media. They can draft short notes for your OK.
+- A VA can answer common questions and track open tickets. They send order updates using replies you approve.
+- A VA can clean a contact list and post on social media. They can draft short notes for you to approve.
 - A VA can enter receipts and update records. Money calls should stay with you or your tax pro.
 - A VA can compare prices and gather facts. They put the notes in one place. You still make the final call.
 
@@ -44,9 +44,9 @@ When a task moves to a VA, write down the steps and the end goal. Our guide to [
 
 ## Benefits of Hiring a Virtual Assistant
 
-A VA can give you more time for sales and big calls. You pay for the help you need.
+A VA can take routine work off your desk. That gives you more time for sales and big calls.
 
-Some VAs work a few hours a week. Others work full time. That choice is up to you.
+Some VAs work a few hours a week. Others work full time.
 
 A VA is a person doing a job. Clear rules and good examples help them do the work well.
 
@@ -68,9 +68,9 @@ Write plain steps for each task. Add one sample that shows the done work. Keep t
 
 Set a few clear rules. Say what a VA can do alone and what needs your OK. Refunds, bills, and legal calls should wait for you.
 
-Use a short daily or weekly check-in. Ask for a list of work done with links to the files. That makes the check quick.
+Use a short daily or weekly check-in. Ask for a list of work done with links to the files. That keeps the check short.
 
-Start with one or two tasks. Add more when the work is smooth. Good work to hand off is easy to teach and easy to check.
+Start with one or two tasks. Add more once those tasks run well. The best work to hand off is easy to teach and easy to check.
 
 ## FAQ
 
@@ -80,7 +80,7 @@ A VA does best with tasks that have clear steps and a clear end. Good picks incl
 
 ### How much does a virtual assistant cost?
 
-Costs vary by task, skill, hours, and team. Ask each team for a written quote. Compare what is in the quote, not just the price.
+Costs vary by task, skill, hours, and team. Ask each team for a written quote. Check what each quote covers.
 
 ## References
 
