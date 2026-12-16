@@ -101,7 +101,8 @@ export function BlogBanner({ position }: { position: Position }) {
   const [slot, setSlot] = useState<HTMLDivElement | null>(null);
   useEffect(() => {
     // Directory cards are links, not article sections: never insert offers inside them.
-    if (pathname === '/blog' || pathname.startsWith('/blog/page/')) {
+    // Owner articles render their own top, middle, and bottom sheet banners.
+    if (pathname === '/blog' || pathname.startsWith('/blog/page/') || document.querySelector('article.owner-article')) {
       setSlot(null);
       return;
     }

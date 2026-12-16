@@ -164,6 +164,14 @@ export const blogPosts: { slug: string; title: string; excerpt: string; minutes:
     "excerpt": "Define sources, comparison fields, and freshness checks before delegating research updates.",
     "minutes": 9,
     "publicationDate": "2026-08-10"
+  },
+  {
+    "slug": "services-of-a-virtual-assistant",
+    "title": "Services of a Virtual Assistant",
+    "excerpt": "An informative blog outlining the various services virtual assistants provide and how small businesses can benefit from their support.",
+    "minutes": 4,
+    "publicationDate": "2026-12-15",
+    "imagePath": "/thumbnails/services-of-a-virtual-assistant.png"
   }
 ];
 

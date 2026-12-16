@@ -1,0 +1,233 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import type { ReactNode } from 'react';
+
+type ArticleBlock =
+  | { type: 'h2'; id: string; text: string }
+  | { type: 'h3'; id: string; text: string }
+  | { type: 'p'; text: string }
+  | { type: 'ul'; items: string[] };
+
+type OwnerArticleData = {
+  meta: Record<string, string>;
+  blocks: ArticleBlock[];
+  toc: { id: string; text: string; level: 2 | 3 }[];
+};
+
+const ARTICLE_PATH = path.join(process.cwd(), 'content/blog/services-of-a-virtual-assistant.md');
+
+function slugifyHeading(value: string) {
+  return value.toLowerCase().trim().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-');
+}
+
+function parseInline(text: string): ReactNode[] {
+  const nodes: ReactNode[] = [];
+  const pattern = /(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*)/g;
+  let last = 0;
+  let match: RegExpExecArray | null;
+  let index = 0;
+  while ((match = pattern.exec(text)) !== null) {
+    if (match.index > last) nodes.push(text.slice(last, match.index));
+    const token = match[0];
+    if (token.startsWith('[')) {
+      const link = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(token);
+      if (link) {
+        const external = /^https?:\/\//.test(link[2]);
+        nodes.push(
+          <a key={`link-${index++}`} href={link[2]} {...(external ? { rel: 'noopener noreferrer' } : {})}>
+            {link[1]}
+          </a>
+        );
+      } else {
+        nodes.push(token);
+      }
+    } else {
+      nodes.push(<strong key={`bold-${index++}`}>{token.slice(2, -2)}</strong>);
+    }
+    last = match.index + token.length;
+  }
+  if (last < text.length) nodes.push(text.slice(last));
+  return nodes;
+}
+
+export function loadOwnerArticle(): OwnerArticleData {
+  const raw = fs.readFileSync(ARTICLE_PATH, 'utf8');
+  const meta: Record<string, string> = {};
+  let body = raw;
+  const front = /^---\n([\s\S]*?)\n---\n?/.exec(raw);
+  if (front) {
+    body = raw.slice(front[0].length);
+    for (const line of front[1].split('\n')) {
+      const pair = /^([A-Za-z0-9_]+):\s*"?([^"]*)"?\s*$/.exec(line);
+      if (pair) meta[pair[1]] = pair[2];
+    }
+  }
+  const blocks: ArticleBlock[] = [];
+  const toc: OwnerArticleData['toc'] = [];
+  const usedIds = new Set<string>();
+  const lines = body.split('\n');
+  let i = 0;
+  while (i < lines.length) {
+    const line = lines[i].trim();
+    if (!line) {
+      i += 1;
+      continue;
+    }
+    if (line.startsWith('## ') || line.startsWith('### ')) {
+      const level = line.startsWith('### ') ? 3 : 2;
+      const text = line.slice(level + 1).trim();
+      const base = slugifyHeading(text) || `section-${blocks.length + 1}`;
+      let id = base;
+      let suffix = 2;
+      while (usedIds.has(id)) id = `${base}-${suffix++}`;
+      usedIds.add(id);
+      blocks.push({ type: level === 2 ? 'h2' : 'h3', id, text });
+      if (text.toLowerCase() !== 'references') toc.push({ id, text, level });
+      i += 1;
+      continue;
+    }
+    if (line.startsWith('- ')) {
+      const items: string[] = [];
+      while (i < lines.length && lines[i].trim().startsWith('- ')) {
+        items.push(lines[i].trim().slice(2).trim());
+        i += 1;
+      }
+      blocks.push({ type: 'ul', items });
+      continue;
+    }
+    const paragraph: string[] = [];
+    while (i < lines.length && lines[i].trim() && !lines[i].trim().startsWith('#') && !lines[i].trim().startsWith('- ')) {
+      paragraph.push(lines[i].trim());
+      i += 1;
+    }
+    if (paragraph.length) blocks.push({ type: 'p', text: paragraph.join(' ') });
+  }
+  return { meta, blocks, toc };
+}
+
+function SheetBanner({ eyebrow, heading, body }: { eyebrow: string; heading: string; body: string }) {
+  return (
+    <aside className="owner-sheet-banner" data-owner-banner data-article-banner aria-label="Free role planning call">
+      <div>
+        <p className="eyebrow">{eyebrow}</p>
+        <h2>{heading}</h2>
+        <p>{body}</p>
+      </div>
+      <a className="btn primary owner-sheet-banner-button" data-banner-cta href="/contact-us">Contact Us</a>
+    </aside>
+  );
+}
+
+export function OwnerArticleView({ article }: { article: OwnerArticleData }) {
+  const { meta, blocks, toc } = article;
+  const title = meta.title || 'Services of a Virtual Assistant';
+  const date = meta.date || '2026-12-15';
+  const image = meta.featuredImage || '/thumbnails/services-of-a-virtual-assistant.png';
+
+  const sections: { heading: ArticleBlock | null; body: ArticleBlock[] }[] = [];
+  let current: { heading: ArticleBlock | null; body: ArticleBlock[] } = { heading: null, body: [] };
+  for (const block of blocks) {
+    if (block.type === 'h2') {
+      if (current.heading || current.body.length) sections.push(current);
+      current = { heading: block, body: [] };
+    } else {
+      current.body.push(block);
+    }
+  }
+  if (current.heading || current.body.length) sections.push(current);
+
+  const middleSectionTitle = 'how to choose the right va for your business';
+  const referenceTitle = 'references';
+
+  return (
+    <main className="section owner-article-main">
+      <article className="owner-article">
+        <header className="owner-split-hero">
+          <div className="owner-hero-copy">
+            <p className="eyebrow">Outsourcing guide</p>
+            <h1>{title}</h1>
+            <p className="lead">{meta.excerpt}</p>
+            <p className="owner-article-meta">
+              Published <time dateTime={date}>December 15, 2026</time>
+            </p>
+          </div>
+          <img
+            className="owner-hero-image"
+            src={image}
+            alt={meta.header_image_alt || 'Small business owner working with a remote virtual assistant'}
+            width={1200}
+            height={630}
+          />
+        </header>
+        <div className="owner-article-layout">
+          <div className="article-body">
+            <SheetBanner
+              eyebrow="Free role planning call"
+              heading="Plan your first VA task"
+              body="Share the tasks, tools, and hours you need. We will help you shape a clear role."
+            />
+            {sections.map((section, index) => {
+              const headingText = section.heading && 'text' in section.heading ? section.heading.text.toLowerCase() : '';
+              const isMiddle = headingText === middleSectionTitle;
+              const isReference = headingText === referenceTitle;
+              return (
+                <section key={section.heading?.type === 'h2' || section.heading?.type === 'h3' ? section.heading.id : `section-${index}`} className="owner-article-section">
+                  {isMiddle && (
+                    <SheetBanner
+                      eyebrow="Scope check"
+                      heading="Make the handoff easy to review"
+                      body="Write down the steps, the sample, and who gives final approval."
+                    />
+                  )}
+                  {section.heading && section.heading.type === 'h2' && (
+                    <h2 id={section.heading.id}>{section.heading.text}</h2>
+                  )}
+                  {section.heading && section.heading.type === 'h3' && (
+                    <h3 id={section.heading.id}>{section.heading.text}</h3>
+                  )}
+                  {section.body.map((block, blockIndex) => {
+                    if (block.type === 'h2') return <h2 id={block.id} key={`h2-${block.id}`}>{block.text}</h2>;
+                    if (block.type === 'h3') return <h3 id={block.id} key={`h3-${block.id}`}>{block.text}</h3>;
+                    if (block.type === 'p') return <p key={`p-${blockIndex}`}>{parseInline(block.text)}</p>;
+                    if (block.type === 'ul') {
+                      return (
+                        <ul key={`ul-${blockIndex}`}>
+                          {block.items.map((item, itemIndex) => <li key={`li-${itemIndex}`}>{parseInline(item)}</li>)}
+                        </ul>
+                      );
+                    }
+                    return null;
+                  })}
+                  {isReference && (
+                    <SheetBanner
+                      eyebrow="Ready to start small?"
+                      heading="Test one task before you scale"
+                      body="Begin with one clear task and add more when the work is smooth."
+                    />
+                  )}
+                </section>
+              );
+            })}
+          </div>
+          <aside className="article-sidebar" aria-label="Article navigation and consultation">
+            <nav className="article-toc" aria-label="Table of contents">
+              <h2>In this article</h2>
+              <ol>
+                {toc.map((item) => (
+                  <li key={item.id} className={item.level === 3 ? 'toc-sub' : undefined}>
+                    <a href={`#${item.id}`}>{item.text}</a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+            <section className="article-support">
+              <h2>Plan the work lane</h2>
+              <p>Use this guide to pick one clear task and write down its review steps.</p>
+              <a className="btn primary owner-sidebar-cta" href="/contact-us">Contact Us</a>
+            </section>
+          </aside>
+        </div>
+      </article>
+    </main>
+  );
+}

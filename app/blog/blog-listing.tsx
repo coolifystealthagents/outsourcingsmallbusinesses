@@ -39,6 +39,16 @@ export function BlogListing({ page = 1 }: { page?: number }) {
                     href={`/blog/${p.slug}`}
                     key={p.slug}
                   >
+                    {"imagePath" in p && p.imagePath && (
+                      <img
+                        className="fleet-card-thumb"
+                        src={p.imagePath}
+                        alt={p.title}
+                        width={1200}
+                        height={630}
+                        loading="lazy"
+                      />
+                    )}
                     <h2>{p.title}</h2>
                     <p>{p.excerpt}</p>
                     {published && (
