@@ -1,0 +1,25 @@
+{
+  "policy": "plain-language-humanizer-2026-12-08",
+  "skill_commit": "a32f24407364c74c812b43c15926d638bee1e072",
+  "before_path": "publishing/humanizer/outsourced-bookkeeping-service.before.md",
+  "before_sha256": "5e48cb9038a3c541e5850fa39823d535c76a019167c5fa992901604245c1e0d7",
+  "audit_path": "publishing/humanizer/outsourced-bookkeeping-service.audit.md",
+  "final_sha256": "28090fe087d9b3028fe69e10fc45a95d6656d5322f2551979954d4ec852de3f8",
+  "passes": [
+    "humanize",
+    "audit",
+    "final_fix"
+  ],
+  "reviewed_sections": [
+    "Introduction to Outsourced Bookkeeping",
+    "Benefits of Outsourcing Bookkeeping for Small Businesses",
+    "How Outsourced Bookkeeping Works",
+    "Example: Monthly bookkeeping workflow with an outsourced provider",
+    "Cost Considerations and Pricing Models",
+    "Choosing the Right Bookkeeping Service",
+    "References"
+  ],
+  "unreviewed_sections": [],
+  "plain_language_review": true,
+  "facts_preserved": true
+}

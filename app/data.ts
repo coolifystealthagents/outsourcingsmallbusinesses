@@ -172,6 +172,14 @@ export const blogPosts: { slug: string; title: string; excerpt: string; minutes:
     "minutes": 4,
     "publicationDate": "2026-12-15",
     "imagePath": "/thumbnails/services-of-a-virtual-assistant.png"
+  },
+  {
+    "slug": "outsourced-bookkeeping-service",
+    "title": "Outsourced Bookkeeping Service",
+    "excerpt": "A practical blog discussing how small businesses can leverage outsourced bookkeeping services to improve financial accuracy and reduce overhead.",
+    "minutes": 4,
+    "publicationDate": "2026-12-16",
+    "imagePath": "/thumbnails/outsourced-bookkeeping-service.png"
   }
 ];
 
