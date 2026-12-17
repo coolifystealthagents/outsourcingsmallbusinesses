@@ -180,6 +180,14 @@ export const blogPosts: { slug: string; title: string; excerpt: string; minutes:
     "minutes": 4,
     "publicationDate": "2026-12-16",
     "imagePath": "/thumbnails/outsourced-bookkeeping-service.png"
+  },
+  {
+    "slug": "payroll-services-outsourcing",
+    "title": "Payroll Services Outsourcing",
+    "excerpt": "An insightful blog on the advantages and operational details of outsourcing payroll services for small businesses, emphasizing compliance and cost benefits.",
+    "minutes": 5,
+    "publicationDate": "2026-12-17",
+    "imagePath": "/thumbnails/payroll-services-outsourcing.png"
   }
 ];
 
