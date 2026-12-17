@@ -168,6 +168,31 @@ const BOOKKEEPING_COPY: OwnerArticleCopy = {
   }
 };
 
+const PAYROLL_COPY: OwnerArticleCopy = {
+  middleSection: 'cost and compliance considerations',
+  bannerLabel: 'Free payroll planning call',
+  top: {
+    eyebrow: 'Free payroll planning call',
+    heading: 'Get help with your payroll handoff',
+    body: 'Share the tasks, states, and pay runs you need. We will help you plan a clear handoff.'
+  },
+  middle: {
+    eyebrow: 'Scope check',
+    heading: 'Make the pay handoff easy to review',
+    body: 'Write down each step, the checks, and who gives final approval.'
+  },
+  bottom: {
+    eyebrow: 'Ready to start small?',
+    heading: 'Test one pay cycle before you scale',
+    body: 'Begin with one pay run and add more when the handoff feels smooth.'
+  },
+  sidebar: {
+    heading: 'Plan the payroll handoff',
+    body: 'Use this guide to pick the checks you need and write down each step.',
+    ctaLabel: 'Contact Us'
+  }
+};
+
 function SheetBanner({ eyebrow, heading, body, label }: BannerCopy & { label: string }) {
   return (
     <aside className="owner-sheet-banner" data-owner-banner data-article-banner aria-label={label}>
@@ -185,7 +210,7 @@ export function OwnerArticleView({ article }: { article: OwnerArticleData }) {
   const { meta, blocks, toc } = article;
   const title = meta.title || 'Services of a Virtual Assistant';
   const slug = meta.slug || 'services-of-a-virtual-assistant';
-  const copy = slug === 'outsourced-bookkeeping-service' ? BOOKKEEPING_COPY : DEFAULT_COPY;
+  const copy = slug === 'outsourced-bookkeeping-service' ? BOOKKEEPING_COPY : slug === 'payroll-services-outsourcing' ? PAYROLL_COPY : DEFAULT_COPY;
   const date = meta.date || '2026-12-15';
   const displayDate = new Date(date + 'T00:00:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric' });
   const image = meta.featuredImage || '/thumbnails/services-of-a-virtual-assistant.png';
