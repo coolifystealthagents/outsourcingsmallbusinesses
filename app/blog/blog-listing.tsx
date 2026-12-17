@@ -12,7 +12,10 @@ const formatDate = (date: string) =>
 export function BlogListing({ page = 1 }: { page?: number }) {
   const total = Math.max(1, Math.ceil(blogPosts.length / PAGE_SIZE));
   if (page < 1 || page > total) notFound();
-  const posts = blogPosts.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+  const publishedOn = (post: (typeof blogPosts)[number]) => post.publicationDate ?? '';
+  const posts = [...blogPosts]
+    .sort((a, b) => publishedOn(b).localeCompare(publishedOn(a)))
+    .slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
   return (
     <>
       <Header />
