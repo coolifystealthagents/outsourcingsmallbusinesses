@@ -188,6 +188,14 @@ export const blogPosts: { slug: string; title: string; excerpt: string; minutes:
     "minutes": 5,
     "publicationDate": "2026-12-17",
     "imagePath": "/thumbnails/payroll-services-outsourcing.png"
+  },
+  {
+    "slug": "customer-care-outsourcing-service",
+    "title": "Customer Care Outsourcing Service",
+    "excerpt": "Explore effective customer care outsourcing services tailored for small businesses, highlighting top solutions and practical guidance for operational support.",
+    "minutes": 6,
+    "publicationDate": "2026-12-18",
+    "imagePath": "/thumbnails/customer-care-outsourcing-service.png"
   }
 ];
 
