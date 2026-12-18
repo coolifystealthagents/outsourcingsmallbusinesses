@@ -193,6 +193,31 @@ const PAYROLL_COPY: OwnerArticleCopy = {
   }
 };
 
+const CUSTOMER_CARE_COPY: OwnerArticleCopy = {
+  middleSection: 'key considerations when choosing a customer care service',
+  bannerLabel: 'Free customer care planning call',
+  top: {
+    eyebrow: 'Free customer care planning call',
+    heading: 'Plan your customer care handoff',
+    body: 'Share the channels, hours, and tools you use. We will help you shape a clear care plan.'
+  },
+  middle: {
+    eyebrow: 'Scope check',
+    heading: 'Make the care handoff easy to review',
+    body: 'Write down each channel, the reply rules, and who gives final approval.'
+  },
+  bottom: {
+    eyebrow: 'Ready to start small?',
+    heading: 'Test one channel before you scale',
+    body: 'Begin with one channel and add more when the work feels smooth.'
+  },
+  sidebar: {
+    heading: 'Plan the care handoff',
+    body: 'Use this guide to pick one channel and write down its review steps.',
+    ctaLabel: 'Contact Us'
+  }
+};
+
 function SheetBanner({ eyebrow, heading, body, label }: BannerCopy & { label: string }) {
   return (
     <aside className="owner-sheet-banner" data-owner-banner data-article-banner aria-label={label}>
@@ -210,7 +235,7 @@ export function OwnerArticleView({ article }: { article: OwnerArticleData }) {
   const { meta, blocks, toc } = article;
   const title = meta.title || 'Services of a Virtual Assistant';
   const slug = meta.slug || 'services-of-a-virtual-assistant';
-  const copy = slug === 'outsourced-bookkeeping-service' ? BOOKKEEPING_COPY : slug === 'payroll-services-outsourcing' ? PAYROLL_COPY : DEFAULT_COPY;
+  const copy = slug === 'outsourced-bookkeeping-service' ? BOOKKEEPING_COPY : slug === 'payroll-services-outsourcing' ? PAYROLL_COPY : slug === 'customer-care-outsourcing-service' ? CUSTOMER_CARE_COPY : DEFAULT_COPY;
   const date = meta.date || '2026-12-15';
   const displayDate = new Date(date + 'T00:00:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric' });
   const image = meta.featuredImage || '/thumbnails/services-of-a-virtual-assistant.png';

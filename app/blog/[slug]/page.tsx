@@ -5,7 +5,7 @@ import { blogPosts, site } from '../../data';
 import { dailyBlogBatch, dailyBlogPublicationDate } from '../../daily-blog-batch';
 import { loadOwnerArticle, OwnerArticleView } from './owner-article';
 
-const ownerArticleSlugs = new Set(['services-of-a-virtual-assistant', 'outsourced-bookkeeping-service', 'payroll-services-outsourcing']);
+const ownerArticleSlugs = new Set(['services-of-a-virtual-assistant', 'outsourced-bookkeeping-service', 'payroll-services-outsourcing', 'customer-care-outsourcing-service']);
 
 const baseUrl = 'https://outsourcingsmallbusinesses.com';
 export function generateStaticParams() {
