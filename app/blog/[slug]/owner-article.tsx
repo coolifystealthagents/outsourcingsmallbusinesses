@@ -218,6 +218,31 @@ const CUSTOMER_CARE_COPY: OwnerArticleCopy = {
   }
 };
 
+const HR_COPY: OwnerArticleCopy = {
+  middleSection: 'cost and efficiency considerations',
+  bannerLabel: 'Free HR planning call',
+  top: {
+    eyebrow: 'Free HR planning call',
+    heading: 'Plan your HR handoff',
+    body: 'Share the HR tasks, tools, and due dates you handle. We will help you shape a clear scope.'
+  },
+  middle: {
+    eyebrow: 'Scope check',
+    heading: 'Make the HR handoff easy to review',
+    body: 'Write down each task, the records, and who gives final approval.'
+  },
+  bottom: {
+    eyebrow: 'Ready to start small?',
+    heading: 'Test one HR task before you scale',
+    body: 'Begin with one clear task and add more when the work feels smooth.'
+  },
+  sidebar: {
+    heading: 'Plan your HR handoff',
+    body: 'Use this guide to pick one HR task and write down its review steps.',
+    ctaLabel: 'Contact Us'
+  }
+};
+
 function SheetBanner({ eyebrow, heading, body, label }: BannerCopy & { label: string }) {
   return (
     <aside className="owner-sheet-banner" data-owner-banner data-article-banner aria-label={label}>
@@ -235,7 +260,7 @@ export function OwnerArticleView({ article }: { article: OwnerArticleData }) {
   const { meta, blocks, toc } = article;
   const title = meta.title || 'Services of a Virtual Assistant';
   const slug = meta.slug || 'services-of-a-virtual-assistant';
-  const copy = slug === 'outsourced-bookkeeping-service' ? BOOKKEEPING_COPY : slug === 'payroll-services-outsourcing' ? PAYROLL_COPY : slug === 'customer-care-outsourcing-service' ? CUSTOMER_CARE_COPY : DEFAULT_COPY;
+  const copy = slug === 'outsourced-bookkeeping-service' ? BOOKKEEPING_COPY : slug === 'payroll-services-outsourcing' ? PAYROLL_COPY : slug === 'customer-care-outsourcing-service' ? CUSTOMER_CARE_COPY : slug === 'outsourcing-human-resources-for-small-business' ? HR_COPY : DEFAULT_COPY;
   const date = meta.date || '2026-12-15';
   const displayDate = new Date(date + 'T00:00:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric' });
   const image = meta.featuredImage || '/thumbnails/services-of-a-virtual-assistant.png';
