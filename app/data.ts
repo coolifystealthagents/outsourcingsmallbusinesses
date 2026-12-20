@@ -196,6 +196,14 @@ export const blogPosts: { slug: string; title: string; excerpt: string; minutes:
     "minutes": 6,
     "publicationDate": "2026-12-18",
     "imagePath": "/thumbnails/customer-care-outsourcing-service.png"
+  },
+  {
+    "slug": "outsourcing-human-resources-for-small-business",
+    "title": "Outsourcing Human Resources for Small Business",
+    "excerpt": "A comprehensive blog exploring the benefits and considerations of outsourcing human resources functions for small businesses to improve efficiency and compliance.",
+    "minutes": 6,
+    "publicationDate": "2026-12-19",
+    "imagePath": "/thumbnails/outsourcing-human-resources-for-small-business.png"
   }
 ];
 

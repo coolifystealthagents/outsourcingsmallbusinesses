@@ -1,0 +1,42 @@
+{
+  "policy": "plain-language-humanizer-2026-12-08",
+  "skill_commit": "a32f24407364c74c812b43c15926d638bee1e072",
+  "before_path": "publishing/humanizer/outsourcing-human-resources-for-small-business.before.md",
+  "before_sha256": "be86cc21f87b9b7c1cfcc2b14c0aa7bc4ca76f8a0b2fe903de7a1b56b92af824",
+  "audit_path": "publishing/humanizer/outsourcing-human-resources-for-small-business.audit.md",
+  "final_sha256": "242de81d725dfca68608ef6a6211d2d734d0806f18f392091faac82b567c3066",
+  "passes": [
+    "humanize",
+    "audit",
+    "final_fix"
+  ],
+  "reviewed_sections": [
+    "Introduction",
+    "Challenges of Managing HR in Small Businesses",
+    "Advantages of Outsourcing HR Functions",
+    "Key HR Services Commonly Outsourced",
+    "Payroll and pay records",
+    "Hiring and onboarding",
+    "Handbooks and policies",
+    "Benefits and leave help",
+    "Reviews and exits",
+    "Example: HR outsourcing impact on small business compliance",
+    "Cost and Efficiency Considerations",
+    "How to Select an HR Outsourcing Partner",
+    "Write down what you need",
+    "Ask who does the work",
+    "Check the firm and your data",
+    "Start small and test the work",
+    "Plan the service handoff",
+    "Read the contract and exit terms",
+    "Frequently Asked Questions",
+    "What does HR outsourcing mean for a small business?",
+    "Can a small firm outsource HR with only a few workers?",
+    "What should I ask an HR firm before I sign?",
+    "Conclusion",
+    "References"
+  ],
+  "unreviewed_sections": [],
+  "plain_language_review": true,
+  "facts_preserved": true
+}
