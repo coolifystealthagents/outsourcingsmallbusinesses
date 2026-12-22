@@ -1,3 +1,4 @@
+import { ServiceCapabilityIcon } from "./ServiceCapabilityIcon";
 export const metadata = { alternates: { canonical: 'https://outsourcingsmallbusinesses.com/' } };
 import { Footer, Header, JsonLd } from './components';
 import { blogPosts, services, site, staffingOffer } from './data';
@@ -58,7 +59,7 @@ export default function Home() {
         <div className="service-grid">
           {visibleServices.map((service) => <a className="service-card" href={serviceLinks[service.slug]} key={service.slug}>
             <span className="service-number" aria-hidden="true">Handoff guide</span>
-            <h3>{service.title}</h3>
+            <h3 style={{display:"flex",alignItems:"flex-start",gap:12}}><ServiceCapabilityIcon item={service.slug} area="home"/>{service.title}</h3>
             <p>{service.desc}</p>
             <strong>Open the handoff guide <span aria-hidden="true">↗</span></strong>
           </a>)}
