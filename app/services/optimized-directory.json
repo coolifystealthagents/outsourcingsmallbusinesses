@@ -1,0 +1,268 @@
+[
+  {
+    "name": "Finance & invoicing",
+    "items": [
+      {
+        "path": "/services/small-business-bookkeeping",
+        "title": "Small-Business Bookkeeping Preparation",
+        "description": "Organize transaction records and prepare bookkeeping documents for review.",
+        "image": "/service-overview/6ec5a9287943.webp"
+      },
+      {
+        "path": "/services/outsourced-accounts-payable-and-receivable",
+        "title": "Outsourced Accounts Payable & Receivable Support",
+        "description": "Maintain payable and receivable records and track unresolved items.",
+        "image": "/service-overview/ffc311ce95fe.webp"
+      },
+      {
+        "path": "/services/finance-accounting",
+        "title": "Finance and Bookkeeping Administration",
+        "description": "Prepare approved finance records, invoice entries and reconciliation worksheets.",
+        "image": "/service-overview/62f10783d348.webp"
+      },
+      {
+        "path": "/services/bank-reconciliation",
+        "title": "Outsourced Bank & Credit Card Reconciliation Services",
+        "description": "Match bank and credit card entries and flag differences for review.",
+        "image": "/service-overview/6efd6c285ef4.webp"
+      },
+      {
+        "path": "/services/accounts-payable-support",
+        "title": "Outsourced Accounts Payable Support",
+        "description": "Enter approved bills and track the owner's payment approval process.",
+        "image": "/service-overview/80b5eb58932f.webp"
+      },
+      {
+        "path": "/services/invoice-follow-up",
+        "title": "Invoice Follow-Up",
+        "description": "Maintain invoice due dates, contact records and approved follow-up.",
+        "image": "/service-overview/1953820d3d15.webp"
+      },
+      {
+        "path": "/services/month-end-close-support",
+        "title": "Month-End Close Assistance",
+        "description": "Prepare month-end checklist records and outstanding reconciliation items.",
+        "image": "/service-overview/ee254953e724.webp"
+      },
+      {
+        "path": "/services/outsourced-invoice-processing-and-matching",
+        "title": "Invoice Processing and Mismatch Resolution",
+        "description": "Index incoming invoices and document mismatches for authorized resolution.",
+        "image": "/service-overview/dacdcc848849.webp"
+      }
+    ]
+  },
+  {
+    "name": "Customer care & sales",
+    "items": [
+      {
+        "path": "/services/customer-support",
+        "title": "Customer Support",
+        "description": "Organize customer inquiries and maintain approved CRM records.",
+        "image": "/service-overview/371437a07b09.webp"
+      },
+      {
+        "path": "/services/customer-inbox-management",
+        "title": "Customer Inbox Management",
+        "description": "Sort the customer inbox and route requests by agreed priority.",
+        "image": "/service-overview/e069b3e30dcb.webp"
+      },
+      {
+        "path": "/services/outsourced-appointment-setting-services",
+        "title": "Outsourced Appointment Setting for Small Businesses",
+        "description": "Coordinate approved outreach and appointment booking follow-up.",
+        "image": "/service-overview/9b4d0c416a4a.webp"
+      },
+      {
+        "path": "/services/omnichannel-customer-support",
+        "title": "Omnichannel Customer Support",
+        "description": "Maintain consistent customer records and handoffs across approved channels.",
+        "image": "/service-overview/03d6c282d0ac.webp"
+      },
+      {
+        "path": "/services/outsourced-customer-retention-desk",
+        "title": "Customer Retention and Support Desk Outsourcing",
+        "description": "Log support inquiries and coordinate approved retention follow-up.",
+        "image": "/service-overview/427dbfa77fbb.webp"
+      },
+      {
+        "path": "/services/live-chat-outsourcing",
+        "title": "Live Chat Outsourcing",
+        "description": "Handle approved chat requests and escalate questions outside the assigned scope.",
+        "image": "/service-overview/af24142a4da1.webp"
+      },
+      {
+        "path": "/services/lead-intake-administration",
+        "title": "Lead Intake Administration",
+        "description": "Capture incoming lead details and route requests to the appropriate owner.",
+        "image": "/service-overview/35d5d2692662.webp"
+      },
+      {
+        "path": "/services/review-response-drafting",
+        "title": "Review Response Drafting",
+        "description": "Prepare review response drafts for approval and maintain follow-up records.",
+        "image": "/service-overview/f13cb50790d0.webp"
+      }
+    ]
+  },
+  {
+    "name": "Suppliers & orders",
+    "items": [
+      {
+        "path": "/services/inventory-reorder-monitoring-service",
+        "title": "Stock Level Monitoring and Reorder Triggers",
+        "description": "Track stock levels and flag reorder requirements for owner approval.",
+        "image": "/service-overview/bd774799fb6b.webp"
+      },
+      {
+        "path": "/services/ecommerce-order-support",
+        "title": "Ecommerce Order Support",
+        "description": "Maintain approved order and product-listing records for online sellers.",
+        "image": "/service-overview/a4b439fb0eb4.webp"
+      },
+      {
+        "path": "/services/shipment-tracking-support",
+        "title": "Shipment Tracking and Delivery Update Support",
+        "description": "Track shipment status and prepare approved delivery updates.",
+        "image": "/service-overview/42893e7d43ff.webp"
+      },
+      {
+        "path": "/services/purchase-order-processing-outsourcing",
+        "title": "Outsourced Purchase Order Creation and Tracking",
+        "description": "Prepare purchase-order records and track the owner's approvals.",
+        "image": "/service-overview/0394935e35d2.webp"
+      },
+      {
+        "path": "/services/supplier-coordination",
+        "title": "Supplier Coordination",
+        "description": "Coordinate approved supplier requests and document outstanding responses.",
+        "image": "/service-overview/febfb8bf88a8.webp"
+      },
+      {
+        "path": "/services/supplier-performance-management-outsourcing",
+        "title": "Supplier Performance and Compliance Management",
+        "description": "Maintain supplier scorecards and flag incomplete compliance documentation.",
+        "image": "/service-overview/e8edb3bdd5e8.webp"
+      },
+      {
+        "path": "/services/outsourced-procurement-support-services",
+        "title": "Outsourced Procurement Support for Small Businesses",
+        "description": "Research approved vendor and quote options for purchasing review.",
+        "image": "/service-overview/b6c5d65b76bf.webp"
+      }
+    ]
+  },
+  {
+    "name": "Owner & office support",
+    "items": [
+      {
+        "path": "/services/calendar-management-virtual-assistant",
+        "title": "Calendar Management Virtual Assistant for Small Business Owners",
+        "description": "Coordinate owner calendars, appointments and meeting handoffs.",
+        "image": "/service-overview/c7e2919b25a0.webp"
+      },
+      {
+        "path": "/services/crm-management-virtual-assistant",
+        "title": "CRM Management and Lead Generation Support",
+        "description": "Maintain CRM contacts and record approved lead-generation activity.",
+        "image": "/service-overview/20f30a22ca3a.webp"
+      },
+      {
+        "path": "/services/owner-dashboard-reporting",
+        "title": "Owner Dashboard Reporting",
+        "description": "Prepare recurring owner dashboards from approved source data.",
+        "image": "/service-overview/a9041a9af67d.webp"
+      },
+      {
+        "path": "/services/hire-filipino-virtual-assistants",
+        "title": "Hire Filipino Virtual Assistants for Your Small Business",
+        "description": "Define assistant matching around the small business's role and workload.",
+        "image": "/service-overview/71d00981a987.webp"
+      },
+      {
+        "path": "/services/social-media-management-virtual-assistant",
+        "title": "Social Media & Content Support VAs",
+        "description": "Coordinate approved social content preparation and scheduling.",
+        "image": "/service-overview/c6b30605d12c.webp"
+      },
+      {
+        "path": "/services/online-and-offline-data-entry",
+        "title": "Online & Offline Data Entry Support",
+        "description": "Enter approved online or offline source records into structured formats.",
+        "image": "/service-overview/a50468b30289.webp"
+      },
+      {
+        "path": "/services/logistics-back-office-support",
+        "title": "Logistics Back-Office Support",
+        "description": "Organize order processing, shipping and back-office tracking records.",
+        "image": "/service-overview/7e48fa5bc1df.webp"
+      },
+      {
+        "path": "/services/social-prospecting",
+        "title": "Social Prospecting for Sales and Business Development",
+        "description": "Research target prospects and coordinate approved outreach messages.",
+        "image": "/service-overview/60ed927ec171.webp"
+      },
+      {
+        "path": "/services/administrative-support",
+        "title": "Administrative Support",
+        "description": "Maintain inbox and calendar records and recurring office requests.",
+        "image": "/service-overview/558ab43823ed.webp"
+      },
+      {
+        "path": "/services/local-service-scheduling",
+        "title": "Local Service Scheduling",
+        "description": "Coordinate approved appointments and confirmation records for local services.",
+        "image": "/service-overview/5a3adb261fc9.webp"
+      },
+      {
+        "path": "/services/after-hours-answering-service",
+        "title": "After-Hours Answering Service",
+        "description": "Log assigned after-hours calls and chat requests for follow-up.",
+        "image": "/service-overview/9341a9db4b71.webp"
+      },
+      {
+        "path": "/services/product-listing-management",
+        "title": "Product Listing Management Support for Online Sellers",
+        "description": "Enter approved product details and track listing updates.",
+        "image": "/service-overview/b67f9e4f7371.webp"
+      },
+      {
+        "path": "/services/outsourced-competitor-pricing-analysis",
+        "title": "Outsourced Competitor Pricing Analysis for Small Businesses",
+        "description": "Compare public competitor prices and promotions with source references.",
+        "image": "/service-overview/fcdcb99dd6ec.webp"
+      },
+      {
+        "path": "/services/social-content-administration",
+        "title": "Social Content Administration",
+        "description": "Prepare approved social content and coordinate the posting workflow.",
+        "image": "/service-overview/9c0228f8abe6.webp"
+      },
+      {
+        "path": "/services/data-conversion-and-capture",
+        "title": "Data Extraction, Conversion & Capture Services",
+        "description": "Extract defined source data and convert it into agreed formats.",
+        "image": "/service-overview/5a38f77bcde0.webp"
+      },
+      {
+        "path": "/services/pitch-deck-and-presentation-design",
+        "title": "Pitch Deck, Presentation & Sales Collateral Design",
+        "description": "Prepare draft presentations and sales collateral from approved material.",
+        "image": "/service-overview/8e1bb53274f9.webp"
+      },
+      {
+        "path": "/services/operations-support",
+        "title": "Operations Support",
+        "description": "Coordinate routine small-business workflows, task owners and handoffs.",
+        "image": "/service-overview/a530737e567e.webp"
+      },
+      {
+        "path": "/services/reporting-quality-assurance",
+        "title": "Reporting and Quality Assurance",
+        "description": "Compile defined operating reports and review-ready quality checks.",
+        "image": "/service-overview/0671a7fdde4f.webp"
+      }
+    ]
+  }
+]

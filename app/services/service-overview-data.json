@@ -1,0 +1,73 @@
+{
+  "heading": "Make time for your small business.",
+  "intro": "Delegate repeatable customer, administrative and operations work with a clear checklist, realistic coverage and a named owner for decisions.",
+  "directory": "Small business outsourcing services",
+  "dirIntro": "Explore the work your team can delegate within an agreed scope.",
+  "scopeTitle": "Everyday business operations",
+  "scopeIntro": "Agree on the expected output, access arrangements and the person responsible for reviewing each assignment.",
+  "scope": [
+    [
+      "Customer support, scheduling and administrative follow-through",
+      "Define recurring tasks, required inputs and approved communication procedures."
+    ],
+    [
+      "Order coordination, reporting and finance preparation",
+      "Organize records, track assigned work and bring open questions to the named reviewer."
+    ],
+    [
+      "Decisions and approvals",
+      "Spending, pricing, employment matters and financial approvals remain with the business owner or authorized managers."
+    ]
+  ],
+  "workflow": [
+    [
+      "Define the assignment",
+      "Start with a customer or operations queue. Agree on workload, priorities and the expected output."
+    ],
+    [
+      "Match relevant experience",
+      "Discuss the systems, coverage hours and experience required for a realistic assignment."
+    ],
+    [
+      "Set up the handoff",
+      "Confirm approved tools, response templates and owner review routines. Start with a representative assignment."
+    ],
+    [
+      "Review and refine",
+      "With your designated owner, review response times, completed records and unresolved requests before expanding the scope."
+    ]
+  ],
+  "faqIntro": "Set clear expectations for the assignment, permissions and review process.",
+  "faq": [
+    [
+      "Can we start with a customer or operations queue?",
+      "Yes. Agree on the recurring tasks, expected output and named reviewer before adding related work."
+    ],
+    [
+      "Can the assistant use our existing systems?",
+      "Discuss approved tools, response templates and owner review routines during scoping. Your team controls access and training."
+    ],
+    [
+      "Who approves the completed work?",
+      "Spending, pricing, employment matters and financial approvals remain with the business owner or authorized managers."
+    ],
+    [
+      "How should we prepare for the first conversation?",
+      "Bring the expected workload, a redacted example and the review criteria. Discuss how to review response times, completed records and unresolved requests."
+    ]
+  ],
+  "close": [
+    "Discuss the work you need to hand over.",
+    "Share your recurring tasks, systems, coverage requirements and review arrangements to establish a defined role."
+  ],
+  "ctaLabel": "Book a Free Consultation",
+  "heroId": "",
+  "ctaId": "",
+  "scopeCtaId": "",
+  "hero": {
+    "src": "/service-overview/hero.webp",
+    "alt": "Small business team preparing orders",
+    "width": 1320,
+    "height": 881
+  }
+}

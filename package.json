@@ -26,8 +26,8 @@
     "validate:oct5-rendered": "node scripts/validate-oct5-rendered.mjs"
   },
   "dependencies": {
-    "@next/third-parties": "16.4.6",
-    "next": "16.4.6",
+    "@next/third-parties": "16.5.3",
+    "next": "16.5.3",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "sharp": "0.35.5"

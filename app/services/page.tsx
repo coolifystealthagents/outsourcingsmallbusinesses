@@ -1,17 +1,8 @@
-import PhotoCatalog from "./_guide/Catalog";
-import { SectorScenarios } from "../sector-scenarios";
-import { CTA, Footer, Header } from '../components';
-import { fleetServices } from '../service-data';
+import ServiceOverview from "./ServiceOverview";
+import { Header, Footer } from "../components";
 
 export const metadata = { alternates: { canonical: 'https://outsourcingsmallbusinesses.com/services' }, title: 'Small Business Outsourcing Services', description: 'Explore realistic Philippines-based support services with clear deliverables, tools, owner controls, and launch plans.' };
-const majorSlugs = new Set(['operations-support', 'customer-support', 'administrative-support', 'reporting-quality-assurance', 'finance-accounting']);
 
 export default function ServicesPage() {
-  const major = fleetServices.filter((service) => majorSlugs.has(service.slug));
-  const focused = fleetServices.filter((service) => !majorSlugs.has(service.slug));
-  return <><Header /><main className="fleet-main small-directory"><section className="fleet-hero"><div className="container service-hero-grid"><div><p className="eyebrow">Small business outsourcing services</p><h1>Help with the work that keeps coming back.</h1><p className="lead">Start with a clear problem, practical tasks, specific outputs, and owner approval boundaries. Every service below can be performed by a Philippines-based specialist without handing away business judgment.</p><a className="btn primary" href="/contact-us">Book a free call</a></div><img className="service-illustration field-photo" src="/design-photography/7436476.webp" alt="a woman packing orders" width={1440} height={960} loading="eager" fetchPriority="high" /></div></section>
-    <></>
-    <PhotoCatalog/>
-    <CTA />
-  </main><Footer /></>;
+  return <><Header/><main className="fleet-main small-directory"><ServiceOverview/></main><Footer/></>;
 }
