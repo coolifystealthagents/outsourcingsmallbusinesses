@@ -151,6 +151,7 @@ export const services = [
 ] as const;
 
 export const blogPosts: { slug: string; title: string; excerpt: string; minutes: number; publicationDate?: string; imagePath?: string }[] = [
+  {"slug": "small-business-operations-consultant", "title": "small business operations consultant", "excerpt": "Insights into the value of small business operations consultants, including benefits, selection tips, and impact measurement.", "minutes": 7, "publicationDate": "2026-12-29", "imagePath": "/thumbnails/small-business-operations-consultant.png"},
   {
     "slug": "outsource-invoice-data-entry",
     "title": "What to document before outsourcing invoice data entry",
