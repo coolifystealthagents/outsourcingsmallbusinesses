@@ -1,0 +1,43 @@
+{
+  "policy": "plain-language-humanizer-2026-12-08",
+  "skill_commit": "a32f24407364c74c812b43c15926d638bee1e072",
+  "before_path": "publishing/humanizer/outsource-digital-marketing.before.md",
+  "before_sha256": "37e30fe112e9ccc855af254183c9bfd09866d03b663a0131d6a0ea2ac04cf5c3",
+  "audit_path": "publishing/humanizer/outsource-digital-marketing.audit.md",
+  "final_sha256": "aade47741ae13c3b7e8e070d9fea48b44d9aadb01dadf62d503ea75901e01600",
+  "passes": [
+    "humanize",
+    "audit",
+    "final_fix"
+  ],
+  "reviewed_sections": [
+    "Introduction",
+    "What is digital marketing outsourcing?",
+    "Advantages of outsourcing digital marketing for small businesses",
+    "Skills you do not need to hire full time",
+    "More time for the owner and the team",
+    "Clear costs and room to scale",
+    "A fresh view on your marketing strategy",
+    "Common digital marketing services outsourced",
+    "Search engine optimization",
+    "Content creation",
+    "Social media management",
+    "PPC advertising",
+    "Email marketing and reporting",
+    "How to choose a digital marketing agency",
+    "Managing outsourced marketing projects",
+    "Set one clear contact and one brief",
+    "Use a shared space and a simple review loop",
+    "Track changes and protect your accounts",
+    "Measuring success and ROI",
+    "How Outsourcing Small Businesses Can Help",
+    "Frequently Asked Questions",
+    "Which digital marketing tasks are commonly outsourced?",
+    "How can small businesses ensure effective collaboration with agencies?",
+    "Conclusion",
+    "References"
+  ],
+  "unreviewed_sections": [],
+  "plain_language_review": true,
+  "facts_preserved": true
+}
