@@ -5,6 +5,7 @@ import "./field-design.css";
 import type { Metadata } from 'next';
 
 import "./site-chrome-fixes.css";
+import "./typography.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://outsourcingsmallbusinesses.com'),

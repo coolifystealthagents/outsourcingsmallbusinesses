@@ -24,7 +24,7 @@ export default function Home() {
 
   return <>
     <Header />
-    <main data-design="small-business-handoff-2026" data-gi-rollout="two-illustration-packs-one-icon-pack">
+    <main data-design="small-business-handoff-2026" data-gi-rollout="two-illustration-packs-one-icon-pack" data-typography-page="home">
       <JsonLd data={schema} />
 
       <section className="hero">
