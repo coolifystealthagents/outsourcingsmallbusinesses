@@ -268,6 +268,31 @@ const OPERATIONS_COPY: OwnerArticleCopy = {
   }
 };
 
+const ACCOUNTING_COPY: OwnerArticleCopy = {
+  middleSection: 'how to choose the right outsourced accounting firm',
+  bannerLabel: 'Free accounting planning call',
+  top: {
+    eyebrow: 'Free accounting planning call',
+    heading: 'Plan your accounting handoff',
+    body: 'Share the tasks, reports, and deadlines you need. We will help you shape a clear scope.'
+  },
+  middle: {
+    eyebrow: 'Scope check',
+    heading: 'Keep the accounting handoff on track',
+    body: 'Write down each task, the due date, and who gives final approval.'
+  },
+  bottom: {
+    eyebrow: 'Ready to start small?',
+    heading: 'Test one task before you scale',
+    body: 'Begin with one clear task and add more when the work is smooth.'
+  },
+  sidebar: {
+    heading: 'Plan the work lane',
+    body: 'Use this guide to pick one clear task and write down its review steps.',
+    ctaLabel: 'Contact Us'
+  }
+};
+
 const MARKETING_COPY: OwnerArticleCopy = {
   middleSection: 'managing outsourced marketing projects',
   bannerLabel: 'Free marketing planning call',
@@ -310,7 +335,7 @@ export function OwnerArticleView({ article }: { article: OwnerArticleData }) {
   const { meta, blocks, toc } = article;
   const title = meta.title || 'Services of a Virtual Assistant';
   const slug = meta.slug || 'services-of-a-virtual-assistant';
-  const copy = slug === 'outsourced-bookkeeping-service' ? BOOKKEEPING_COPY : slug === 'payroll-services-outsourcing' ? PAYROLL_COPY : slug === 'customer-care-outsourcing-service' ? CUSTOMER_CARE_COPY : slug === 'outsourcing-human-resources-for-small-business' ? HR_COPY : slug === 'small-business-operations-consultant' ? OPERATIONS_COPY : slug === 'outsource-digital-marketing' ? MARKETING_COPY : DEFAULT_COPY;
+  const copy = slug === 'outsourced-bookkeeping-service' ? BOOKKEEPING_COPY : slug === 'payroll-services-outsourcing' ? PAYROLL_COPY : slug === 'customer-care-outsourcing-service' ? CUSTOMER_CARE_COPY : slug === 'outsourcing-human-resources-for-small-business' ? HR_COPY : slug === 'small-business-operations-consultant' ? OPERATIONS_COPY : slug === 'outsource-digital-marketing' ? MARKETING_COPY : slug === 'outsourcing-accounting-services-for-small-business' ? ACCOUNTING_COPY : DEFAULT_COPY;
   const date = meta.date || '2026-12-15';
   const displayDate = new Date(date + 'T00:00:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric' });
   const image = meta.featuredImage || '/thumbnails/services-of-a-virtual-assistant.png';
