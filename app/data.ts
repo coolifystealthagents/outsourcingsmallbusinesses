@@ -151,6 +151,7 @@ export const services = [
 ] as const;
 
 export const blogPosts: { slug: string; title: string; excerpt: string; minutes: number; publicationDate?: string; imagePath?: string }[] = [
+  {"slug": "outsourcing-accounting-services-for-small-business", "title": "Outsourcing Accounting Services for Small Business", "excerpt": "Explore outsourcing accounting services for small business with practical steps, examples, and checks for deciding how to apply it to your workflow.", "minutes": 13, "publicationDate": "2026-12-31", "imagePath": "/thumbnails/outsourcing-accounting-services-for-small-business.png"},
   {"slug": "outsource-digital-marketing", "title": "outsource digital marketing", "excerpt": "A practical overview of outsourcing digital marketing for small businesses, covering benefits, service types, and management tips.", "minutes": 7, "publicationDate": "2026-12-30", "imagePath": "/thumbnails/outsource-digital-marketing.png"},
   {"slug": "small-business-operations-consultant", "title": "small business operations consultant", "excerpt": "Insights into the value of small business operations consultants, including benefits, selection tips, and impact measurement.", "minutes": 7, "publicationDate": "2026-12-29", "imagePath": "/thumbnails/small-business-operations-consultant.png"},
   {
